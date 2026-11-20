@@ -15350,6 +15350,13 @@
 	 */
 	EditorUi.prototype.generateOpenAiMermaidDiagram = function(prompt, success, error, options)
 	{
+		if (typeof error === 'function')
+		{
+			error(new Error('AI services are disabled'));
+		}
+
+		return {abort: function() {}};
+
 		var maxRetries = 3;
 		var retryCount = 0;
 		var aborted = false;

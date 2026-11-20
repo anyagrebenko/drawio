@@ -581,9 +581,7 @@
 	 * Specifies if ChatGPT should be enabled. Default is true only
 	 * on app.diagrams.net (including test and preprod).
 	 */
-	Editor.enableAi = (/test\.draw\.io$/.test(window.location.hostname)) ||
-		(/preprod\.diagrams\.net$/.test(window.location.hostname)) ||
-		(/app\.diagrams\.net$/.test(window.location.hostname));
+	Editor.enableAi = false;
 	
 	/**
 	 * Available AI configurations.
@@ -4436,16 +4434,8 @@
 				}
 			}
 
-			if (config.enableAi != null)
-			{
-				Editor.enableAi = config.enableAi;
-			}
-
-			if (config.enableChatGpt != null)
-			{
-				Editor.enableAi = config.enableChatGpt;
-			}
-
+			Editor.enableAi = false;
+			
 			if (config.gptApiKey != null)
 			{
 				Editor.aiGlobals['gptApiKey'] = config.gptApiKey;
