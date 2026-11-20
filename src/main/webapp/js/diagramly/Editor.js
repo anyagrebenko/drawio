@@ -4875,7 +4875,7 @@
 	 */
 	Editor.addAllowedFontUrl = function(url)
 	{
-		if (typeof url === 'string' && url.length > 0)
+		if (typeof url === 'string' && url.length > 0 && (!EditorUi.isElectronApp || !/^https?:\/\//i.test(url)))
 		{
 			Graph.allowedFontUrls[url] = true;
 		}
@@ -10601,7 +10601,7 @@
 		// anything starting with a slash or backslash, which covers absolute
 		// paths (/etc/passwd), UNC paths and protocol-relative URLs. What is
 		// left is relative URLs, which resolve against the app itself.
-		return /^https?:\/\//i.test(test) || /^data:/i.test(test) ||
+		return (!EditorUi.isElectronApp && /^https?:\/\//i.test(test)) || /^data:/i.test(test) ||
 			(!/^[a-zA-Z][a-zA-Z0-9+.\-]*:/.test(test) && !/^[\\\/]/.test(test));
 	};
 
