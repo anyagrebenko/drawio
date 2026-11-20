@@ -3377,31 +3377,11 @@
 			}));
 		}
 
+		// Disable publishing diagram links in the hardened desktop build.
 		editorUi.actions.put('publishLink', new Action('link' + '...', function()
 		{
-			editorUi.getPublicUrl(editorUi.getCurrentFile(), function(publicUrl)
-			{
-				editorUi.showPublishLinkDialog(null, null, null, null, null, null, publicUrl, editorUi.getCurrentFile(),
-					function(linkTarget, linkColor, currentPage, lightbox, editLink, layers, width, height,
-						tags, link, transparent, darkMode, allPages, useTagSettings, linkIcons, tooltipIcons)
-					{
-						var params = [];
+		}, null, null, null, false));
 
-						if (lightbox && tags)
-						{
-							var hiddenTagsMap = useTagSettings ? editorUi.getHiddenTagsMap() : null;
-							params.push('tags=' + encodeURIComponent(
-								JSON.stringify(hiddenTagsMap || {})));
-						}
-
-						var dlg = new EmbedDialog(editorUi, editorUi.createLink(linkTarget, linkColor,
-							allPages, lightbox, editLink, layers, (link == 'public') ? publicUrl : null,
-							link == 'copy', params, null, currentPage, null, darkMode, linkIcons, tooltipIcons));
-						editorUi.showDialog(dlg.container, 450, 270, true, true, null, false, null, new mxRectangle(0, 0, 400, 250));
-						dlg.init();
-					}, null, true);
-			});
-		}, null, null, null, !editorUi.isOffline()));
 
 		// Adds plugins menu item only if localStorage is available for storing the plugins
 		if (isLocalStorage || mxClient.IS_CHROMEAPP)

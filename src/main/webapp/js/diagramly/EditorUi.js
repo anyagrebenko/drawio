@@ -41947,7 +41947,7 @@
 		this.actions.get('moveToFolder').setEnabled(file != null);
 		this.actions.get('makeCopy').setEnabled(file != null && !file.isRestricted());
 		this.actions.get('editDiagram').setEnabled(active && (file == null || !file.isRestricted()));
-		this.actions.get('publishLink').setEnabled(file != null && !file.isRestricted());
+		this.actions.get('publishLink').setEnabled(false);
 		this.actions.get('removeFormat').setEnabled(graph.isEnabled() &&
 			!graph.isSelectionEmpty() && !graph.isEditing());
 		this.actions.get('tags').setEnabled(this.diagramContainer.style.display != 'none');

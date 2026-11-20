@@ -402,7 +402,7 @@
 	/**
 	 * Disables the export URL function.
 	 */
-	Editor.enableExportUrl = true;
+	Editor.enableExportUrl = false;
 
 	/**
 	 * Disables fast real time collaboration while keeping slower real time collaboration enabled.
@@ -3877,11 +3877,8 @@
 				Editor.enableNativeClipboard = config.enableNativeClipboard;
 			}
 			
-			if (config.enableExportUrl != null)
-			{
-				Editor.enableExportUrl = config.enableExportUrl;
-			}
-
+			Editor.enableExportUrl = false;
+			
 			if (config.defaultAdaptiveColors != null)
 			{
 				Graph.defaultAdaptiveColors = config.defaultAdaptiveColors;
