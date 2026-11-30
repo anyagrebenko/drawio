@@ -5067,49 +5067,6 @@ App.prototype.executeCreateObject = function(value, done)
 /**
  * 
  */
-App.prototype.openGenerateDialog = function(prompt)
-{
-	if (this.chatWindow == null)
-	{
-		var saved = mxSettings.getWindowState('chat');
-		var cx = (saved != null && saved.x != null) ? saved.x : 224;
-		var cy = (saved != null && saved.y != null) ? saved.y : 104;
-		var cw = (saved != null && saved.w != null) ? saved.w : 440;
-		var ch = (saved != null && saved.h != null) ? saved.h : 440;
-
-		this.chatWindow = new ChatWindow(this, cx, cy, cw, ch);
-		this.chatWindow.window.addListener('show', mxUtils.bind(this, function()
-		{
-			this.fireEvent(new mxEventObject('chat'));
-		}));
-		this.chatWindow.window.addListener('hide', function()
-		{
-			this.fireEvent(new mxEventObject('chat'));
-		});
-
-		this.installWindowPersistence('chat', this.chatWindow);
-
-		if (saved != null && prompt == null)
-		{
-			this.restoreWindowState('chat', this.chatWindow);
-		}
-		else
-		{
-			this.chatWindow.window.setVisible(true);
-		}
-
-		this.fireEvent(new mxEventObject('chat'));
-	}
-	else
-	{
-		this.chatWindow.window.setVisible(true);
-	}
-
-	if (prompt != null)
-	{
-		this.chatWindow.generate(prompt);
-	}
-};
 
 /**
  * Returns true if templates can be inserted (see Insert, Template).

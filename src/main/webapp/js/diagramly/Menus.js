@@ -1613,54 +1613,6 @@
 		action.setToggleAction(true);
 		action.setSelectedCallback(mxUtils.bind(this, function() { return this.animationWindow != null && this.animationWindow.window.isVisible(); }));
 
-		// Shown on aj/ac domains and in the desktop app unless
-		// AI is explicitly disabled in the configuration
-		if (((EditorUi.isElectronApp && (Editor.enableAi ||
-			Editor.config == null || (Editor.config.enableAi == null &&
-			Editor.config.enableChatGpt == null))) ||
-			((Editor.enableAi || ((Editor.config == null ||
-			Editor.config.enableAi == null) &&
-			(/ac\.draw\.io$/.test(window.location.hostname)) ||
-			(/aj\.draw\.io$/.test(window.location.hostname)))) &&
-			!editorUi.isOffline() &&
-			Editor.aiActions.length > 0 &&
-			editorUi.isExternalDataComms())) &&
-			editorUi.getServiceName() == 'draw.io' &&
-			EditorUi.isMermaidSupported())
-		{
-			var generateAction = editorUi.actions.put('generate', new Action('generate', function()
-			{
-				if (!EditorUi.isElectronApp && !Editor.enableAi)
-				{
-					editorUi.alert('AI features require admin approval' +
-						'<br><a href="https://www.drawio.com/doc/faq/confluence-ai-options" target="_blank">Learn more</a>');
-				}
-				else
-				{
-					if (editorUi.chatWindow != null)
-					{
-						editorUi.chatWindow.window.setVisible(!editorUi.chatWindow.window.isVisible());
-					}
-					else
-					{
-						editorUi.openGenerateDialog('');
-					}
-				}
-			}));
-
-			generateAction.isEnabled = function()
-			{
-				return isGraphEnabled();
-			};
-
-			generateAction.setToggleAction(true);
-
-			generateAction.setSelectedCallback(function()
-			{
-				return editorUi.chatWindow != null && editorUi.chatWindow.window.isVisible();
-			});
-		}
-		
 		action = editorUi.actions.addAction('findReplace', mxUtils.bind(this, function(arg1, evt)
 		{
 			editorUi.showSearchWindow(graph.isEnabled() && (evt == null || !mxEvent.isShiftDown(evt)));

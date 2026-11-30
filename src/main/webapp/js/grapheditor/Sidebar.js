@@ -3116,19 +3116,6 @@ Sidebar.prototype.addSearchPalette = function(expand)
 			input.value = '';
 		}), parent);
 		
-		if (Editor.enableAi &&
-			!editorUi.isOffline() &&
-			editorUi.isOwnGDriveDomain() &&
-			editorUi.isExternalDataComms() &&
-			editorUi.getServiceName() == 'draw.io' &&
-			EditorUi.isMermaidSupported())
-		{
-			menu.addItem(mxResources.get('generate'), null, mxUtils.bind(this, function()
-			{
-				editorUi.openGenerateDialog(input.value);
-				input.value = '';
-			}), parent);
-		}
 
 		if (!editorUi.isOffline() &&
 			editorUi.isOwnGDriveDomain() &&

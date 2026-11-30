@@ -2377,7 +2377,7 @@ DrawioConfigEditor.html = [
 	'    </div>',
 	'  </div>',
 	'</div>',
-	'<div class="config-section">',
+	'<div class="config-section" style="display:none">',
 	'  <div class="card">',
 	'    <div class="card__header"><h3 class="card__title" data-i18n="cfgSectionAIConfiguration"></h3></div>',
 	'    <div class="card__body">',
